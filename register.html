@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI BloodCare | Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body {
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(135deg, #eee7ff, #d9c8f5);
+        }
+        .box {
+            width: 360px; padding: 35px; background: white; border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(53, 17, 111, 0.15); text-align: center;
+        }
+        h2 { color: #35116f; margin-bottom: 10px; }
+        .subtitle { color: #777; margin-bottom: 22px; font-size: 14px; }
+        input {
+            width: 100%; padding: 13px; margin: 10px 0;
+            border: 1px solid #d5c5ee; border-radius: 8px; outline: none;
+        }
+        button {
+            width: 100%; padding: 13px; margin-top: 14px;
+            background: #35116f; color: white; border: none; border-radius: 8px;
+            cursor: pointer; font-size: 16px;
+        }
+        button:hover { background: #54249a; }
+        .links { margin-top: 18px; font-size: 14px; }
+        .links a { color: #54249a; text-decoration: none; font-weight: bold; }
+        .home-link { display: block; margin-top: 16px; color: #777; font-size: 13px; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>AI BloodCare</h2>
+        <p class="subtitle">Create Your Account</p>
+
+        <form method="POST" action="{{ url_for('register') }}">
+            <input type="email" name="email" placeholder="Enter Email Address" required>
+            <input type="password" name="password" placeholder="Create Password" required>
+            <button type="submit">Register</button>
+        </form>
+
+        <div class="links">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+        <a href="{{ url_for('index') }}" class="home-link">← Back to Home</a>
+    </div>
+</body>
+</html>

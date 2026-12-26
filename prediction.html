@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI BloodCare | Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f0fc;
+    color: #32136c;
+    min-height: 100vh;
+}
+
+header {
+    background: #35116f;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header p {
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(53,17,111,0.12);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.description {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+select, input[type="file"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5c5ee;
+    border-radius: 9px;
+    background: white;
+}
+
+#preview {
+    display: none;
+    max-width: 100%;
+    max-height: 260px;
+    margin: 20px auto;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #35116f;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #54249a;
+}
+
+#message, .server-result {
+    text-align: center;
+    margin-top: 15px;
+    color: #54249a;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #54249a;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI BloodCare</h1>
+    <p>Predict. Prevent. Protect.</p>
+</header>
+
+<div class="container">
+
+    <h2>Blood Cancer Prediction</h2>
+
+    <p class="description">
+        Select a cancer category and upload a blood-cell image.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for msg in messages %}
+            <p class="server-result">{{ msg }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form id="predictionForm" method="POST" action="{{ url_for('prediction') }}" enctype="multipart/form-data">
+
+        <label for="cancerType">Select Cancer Type</label>
+
+        <select id="cancerType" name="cancer_type" required>
+            <option value="">Choose Cancer Type</option>
+            <option value="Leukemia">Leukemia</option>
+            <option value="Lymphoma">Lymphoma</option>
+            <option value="Multiple Myeloma">Multiple Myeloma</option>
+        </select>
+
+        <label for="bloodImage">Upload Blood Cell Image</label>
+
+        <input type="file" id="bloodImage" name="image" accept="image/*" required>
+
+        <img id="preview" alt="Selected blood cell image preview">
+
+        <p id="message"></p>
+
+        <button type="submit">Start Prediction</button>
+
+    </form>
+
+    {% if result %}
+        <p class="server-result"><strong>Result:</strong> {{ result }}</p>
+    {% endif %}
+
+    <a href="{{ url_for('index') }}" class="back">← Back to Home</a>
+
+</div>
+
+<script>
+const imageInput = document.getElementById("bloodImage");
+const preview = document.getElementById("preview");
+const message = document.getElementById("message");
+
+imageInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) {
+        preview.style.display = "none";
+        message.textContent = "";
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        message.textContent = "Please select a valid image.";
+        this.value = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        preview.src = event.target.result;
+        preview.style.display = "block";
+        message.textContent = "Image selected successfully!";
+    };
+
+    reader.readAsDataURL(file);
+});
+</script>
+
+</body>
+</html>

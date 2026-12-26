@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI BloodCare | Blood Cancer Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="#home" class="logo">
+            <span class="logo-icon">🩸</span>
+            <span>
+                AI BloodCare
+                <small>Predict. Prevent. Protect.</small>
+            </span>
+        </a>
+
+        <nav>
+            <a class="active" href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#cancer-types">Cancer Types</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#contact">Contact Us</a>
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('prediction') }}">Start Prediction</a>
+        </nav>
+    </header>
+
+    <!-- HOME / HERO -->
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="tagline">SMART TECHNOLOGY FOR BETTER HEALTH</span>
+
+                <h1>AI-Based Blood Cancer Prediction System</h1>
+
+                <div class="title-line">
+                    <span></span> ♥ <span></span>
+                </div>
+
+                <p>
+                    Our AI model analyzes relevant medical data
+                    and provides educational prediction results
+                    to support awareness and early medical consultation.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="{{ url_for('prediction')}}" class="button primary">
+                        Start Prediction <span>→</span>
+                    </a>
+
+                    <a href="#about" class="button secondary">
+                        Learn More ⓘ
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="{{ url_for('static',filename='bloodcell.jpg') }}" alt="Red Blood Cells">
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about-section" id="about">
+            <h2>About AI BloodCare</h2>
+            <p>
+                AI BloodCare is an educational project that demonstrates
+                how Artificial Intelligence and Machine Learning can
+                analyze selected blood-related medical data.
+            </p>
+        </section>
+
+        <!-- CANCER TYPES -->
+        <section class="cancer-section" id="cancer-types">
+            <h2 class="section-heading">
+                <span></span>
+                Explore Blood Cancer Types
+                <span></span>
+            </h2>
+
+            <div class="cancer-cards">
+
+                <article class="cancer-card">
+                    <div class="card-image leukemia">
+                        <span>🩸</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Leukemia</h3>
+                        <p>
+                            A cancer that affects blood and bone marrow,
+                            causing abnormal blood cell production.
+                        </p>
+                        <a href="#prediction">Learn More →</a>
+                    </div>
+                </article>
+
+                <article class="cancer-card">
+                    <div class="card-image lymphoma">
+                        <span>🧬</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Lymphoma</h3>
+                        <p>
+                            A cancer that begins in the lymphatic system,
+                            which is part of the immune system.
+                        </p>
+                        <a href="#prediction">Learn More →</a>
+                    </div>
+                </article>
+
+                <article class="cancer-card">
+                    <div class="card-image myeloma">
+                        <span>🦴</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Multiple Myeloma</h3>
+                        <p>
+                            A cancer of plasma cells that develops
+                            in the bone marrow.
+                        </p>
+                        <a href="#prediction">Learn More →</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="works-section" id="how-it-works">
+            <h2 class="section-heading">
+                <span></span>
+                How It Works
+                <span></span>
+            </h2>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-icon">☝</div>
+                    <h3>01. Select Type</h3>
+                    <p>Choose one of the three blood cancer types.</p>
+                </div>
+
+                <div class="step-arrow">⟶</div>
+
+                <div class="step">
+                    <div class="step-icon">📄</div>
+                    <h3>02. Input Data</h3>
+                    <p>Enter the required sample medical data.</p>
+                </div>
+
+                <div class="step-arrow">⟶</div>
+
+                <div class="step">
+                    <div class="step-icon">🤖</div>
+                    <h3>03. AI Analysis</h3>
+                    <p>The Machine Learning model analyzes the data.</p>
+                </div>
+
+                <div class="step-arrow">⟶</div>
+
+                <div class="step">
+                    <div class="step-icon">📊</div>
+                    <h3>04. Get Result</h3>
+                    <p>View the model's educational prediction result.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PREDICTION PLACEHOLDER -->
+        <section class="prediction-section" id="prediction">
+            <h2>Start Your Prediction</h2>
+            <p>
+                The prediction form and trained Machine Learning model
+                will be connected in the next development stage.
+            </p>
+            <span class="coming-soon">Prediction module – under development</span>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-content">
+
+            <div class="footer-item">
+                <div class="footer-icon">🛡️</div>
+                <div>
+                    <h3>Disclaimer</h3>
+                    <p>
+                        This project is for educational and research
+                        purposes only. It is not for clinical use
+                        or medical diagnosis.
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-item">
+                <div class="footer-icon">☎</div>
+                <div>
+                    <h3>Contact Us</h3>
+                    <p>
+                        Have questions? Reach out to us.<br>
+                        We are here to help!
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-item">
+                <div class="footer-icon">✉</div>
+                <div>
+                    <h3>Email</h3>
+                    <p>info@aibloodcare.com</p>
+                </div>
+            </div>
+
+            <div class="footer-item social">
+                <h3>Follow Us</h3>
+                <p>Facebook　 Twitter　 Instagram</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 AI BloodCare. All Rights Reserved.
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
